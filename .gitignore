@@ -1,0 +1,32 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Experiment outputs, checkpoints, logs & paper drafts
+outputs/
+paper/
+*.pt
+*.pth
+*.ckpt
+*.docx
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env_py/
+build/
+dist/
+*.egg-info/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

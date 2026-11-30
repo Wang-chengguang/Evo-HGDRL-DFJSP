@@ -1,0 +1,47 @@
+# Evo-HGDRL-DFJSP Default Configuration
+# Event-Driven DFJSP-CD Environment (Poisson Arrivals + Machine Breakdowns + SDST)
+
+project:
+  name: "Evo-HGDRL-DFJSP"
+  seed: 42
+
+env:
+  m_num: 10                  # Number of machines
+  initial_jobs: 10           # Jobs present at t = 0
+  new_insert: 20             # Dynamic jobs arriving via Poisson process
+  e_ave: 50.0                # Mean inter-arrival time (exponential distribution)
+  ops_range: [5, 10]         # Min/max operations per job
+  proc_time_range: [5, 20]   # Min/max processing time per eligible machine
+  num_families: 4            # Number of job families for SDST
+  sdst_range: [2, 8]         # Cross-family setup time range (same family = 0)
+  tightness_alpha: 1.2       # Due date tightness factor: D_i = A_i + alpha * E[T_i]
+  weight_choices: [1.0, 2.0, 3.0]
+  weight_probs: [0.7, 0.2, 0.1]
+  enable_breakdowns: true
+  mtbf: 180.0                # Mean time between failures per machine
+  mttr_range: [15.0, 35.0]   # Machine repair duration range
+  breakdown_policy: "requeue_repeat"  # "requeue_repeat" or "requeue_resume"
+  max_breakdown_horizon_factor: 2.5
+
+drl:
+  encoder: "HGAT"
+  hidden_dim: 64
+  num_heads: 4
+  num_layers: 2
+  lr: 6.0e-4
+  gamma: 0.999
+  gae_lambda: 0.97
+  clip_eps: 0.2
+  entropy_coef: 0.015
+
+llm_evo:
+  api_env_var: "LLM_API_KEY"
+  base_url: "https://api.openai.com/v1/chat/completions"
+  model_id: "your-model-id"
+  code_temperature: 0.3
+  reflect_temperature: 0.0
+  rule_portfolio_size: 6
+  rule_evo_generations: 3
+  rule_candidates_per_gen: 4
+  reward_evo_generations: 2
+  reward_candidates_per_gen: 3
